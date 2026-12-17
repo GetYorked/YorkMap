@@ -29,14 +29,14 @@ for(const key in FLOORS){
   f.hall.forEach(r=>mk('rect',{x:r[0],y:r[1],width:r[2]-r[0],height:r[3]-r[1],class:'hall'},g));
   (f.holes||[]).forEach(r=>{mk('rect',{x:r[0],y:r[1],width:r[2]-r[0],height:r[3]-r[1],class:'hole'},g);
     mk('path',{d:`M${r[0]},${r[1]}L${r[2]},${r[3]}M${r[2]},${r[1]}L${r[0]},${r[3]}`,class:'holex'},g)});
-  f.rooms.forEach(r=>{
+  f.rooms.forEach((r,ri)=>{
     const rr=r[6]?mk('polygon',{points:r[6],class:'room '+(r[5]||'')},g):mk('rect',{x:r[1],y:r[2],width:r[3]-r[1],height:r[4]-r[2],class:'room '+(r[5]||'')},g);
-    rr.dataset.n=(r[0]||'Unlabelled room').replace('\n',' ');
+    rr.dataset.n=(r[0]||'Unnamed room').replace('\n',' ');rr.dataset.id=key+':r'+ri;
     if(r[0]){const t=mk('text',{x:(r[1]+r[3])/2,y:(r[2]+r[4])/2,'font-size':f.fs,class:'lbl'},g);
       r[0].split('\n').forEach((s,i)=>{const ts=mk('tspan',{x:(r[1]+r[3])/2,dy:i?f.fs*1.1:0},t);ts.textContent=s})}
   });
   f.stairs.forEach(s=>{const e=mk('rect',{x:s[1],y:s[2],width:s[3]-s[1],height:s[4]-s[2],class:'stair'},g);
-    if(s[0]){e.classList.add('room');e.dataset.n=s[0];const t=mk('text',{x:(s[1]+s[3])/2,y:(s[2]+s[4])/2,'font-size':f.fs,class:'lbl'},g);t.textContent=s[0]}
+    if(s[0]){e.classList.add('room');e.dataset.n=s[0];e.dataset.id=key+':'+s[0];const t=mk('text',{x:(s[1]+s[3])/2,y:(s[2]+s[4])/2,'font-size':f.fs,class:'lbl'},g);t.textContent=s[0]}
     else{mk('path',{d:`M${s[1]},${s[2]}L${s[3]},${s[4]}M${s[3]},${s[2]}L${s[1]},${s[4]}`,stroke:'var(--wall)','stroke-width':2},g)}});
   f.fhc.forEach(p=>{mk('rect',{x:p[0]-14,y:p[1]-10,width:28,height:20,rx:3,class:'fhc'},g);mk('title',{},g)});
   (f.extra||[]).forEach(e=>{const t=mk('text',{x:e[1],y:e[2],'font-size':f.fs,class:'lbl',transform:`rotate(-90 ${e[1]} ${e[2]})`},g);t.textContent=e[0]});
@@ -47,9 +47,9 @@ for(const key in FLOORS){
 const fp=$('floors');
 function setFloor(k){cur=k;for(const x in layers)layers[x].setAttribute('display',x==k?'':'none');
   [...fp.children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.k==k));
-  $('title').firstChild.textContent='Accolade West';$('info').textContent=FLOORS[k].name+' · tap a room for its name';selEl&&selEl.classList.remove('sel');selEl=null}
+  $('title').firstChild.textContent='Accolade West';selEl&&selEl.classList.remove('sel');selEl=null;if(window.onFloorChange)onFloorChange(k);}
 for(const k of ['3',2,'G']){const b=document.createElement('button');b.textContent=FLOORS[k].btn;b.dataset.k=k;b.setAttribute('aria-label',FLOORS[k].name);b.onclick=()=>setFloor(k);fp.appendChild(b)}
-setFloor(2);
+setFloor('G');
 
 // ---------- Pan / zoom ----------
 let W,H,k,tx,ty,k0;const CX=800,CY=1150;
@@ -72,7 +72,7 @@ svg.addEventListener('pointermove',e=>{const p=pts.get(e.pointerId);if(!p)return
 const up=e=>{pts.delete(e.pointerId);svg.classList.remove('drag')};
 svg.addEventListener('pointerup',e=>{
   if(moved<6&&pts.size==1){const t=e.target;
-    if(t.classList&&t.classList.contains('room')&&plan.getAttribute('pointer-events')=='auto'){selEl&&selEl.classList.remove('sel');selEl=t;t.classList.add('sel');$('info').textContent=t.dataset.n+' · '+FLOORS[cur].name}
+    if(t.classList&&t.classList.contains('room')&&plan.getAttribute('pointer-events')=='auto'){selEl&&selEl.classList.remove('sel');selEl=t;t.classList.add('sel');window.onRoomSelect&&onRoomSelect(t)}
     else if(bld.contains(t)&&k/k0<1.15){flyTo(3.2)}}
   up(e)});
 svg.addEventListener('pointercancel',up);

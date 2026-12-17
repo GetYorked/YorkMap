@@ -31,3 +31,31 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 .fade{transition:opacity .15s}
 .hole{fill:var(--hole);stroke:var(--wall);stroke-width:2;stroke-dasharray:10 6;pointer-events:none}
 .holex{stroke:var(--wall);stroke-width:1.5;opacity:.5;pointer-events:none}
+
+:root{--nav:#1a73e8;--navtext:#1a5fc4}
+@media (prefers-color-scheme:dark){:root{--navtext:#8ab4f8}}
+#info,#nav{width:min(420px,calc(100% - 84px))}
+#info[hidden],#nav[hidden]{display:none}
+.selrow{display:flex;align-items:center;gap:12px;justify-content:space-between}
+.selrow b{display:block;font-size:17px}.selrow span{font-size:13px;opacity:.7}
+.btn{border:1px solid var(--line);border-radius:999px;padding:9px 18px;font-weight:600;font-size:14px;background:var(--panel)}
+.btn.pri{background:var(--nav);border-color:var(--nav);color:#fff}
+.btn:disabled{opacity:.4;cursor:default}
+#nav{left:12px;bottom:calc(12px + env(safe-area-inset-bottom));padding:14px;max-height:70%;overflow:auto}
+.nhead{display:flex;justify-content:space-between;gap:10px;margin-bottom:12px}
+.nhead b{display:block;font-size:17px}.nhead span{font-size:13px;opacity:.75}
+.nhead .x{width:32px;height:32px;border-radius:50%;font-size:16px;flex:none}
+.scard{display:flex;align-items:center;gap:12px;padding:12px;border-radius:12px;background:var(--nav);color:#fff}
+.ico{width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:10px;background:rgba(255,255,255,.18)}
+.ico svg,.mini svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.stx{flex:1;min-width:0}.st{font-size:17px;font-weight:650;line-height:1.25}.ss{font-size:13px;opacity:.85;margin-top:2px}
+.sd{font-size:18px;font-weight:650;white-space:nowrap}
+.ctl{display:flex;align-items:center;justify-content:space-between;margin:12px 0 8px;font-size:13px}
+.acc{display:flex;gap:8px;align-items:center;font-size:13px;margin:6px 0}
+details{margin-top:6px;font-size:14px}summary{cursor:pointer;padding:6px 0;color:var(--navtext);font-weight:600}
+ol{list-style:none;margin:0;padding:0}
+ol button{display:flex;gap:10px;align-items:center;width:100%;text-align:left;padding:8px 6px;border-radius:8px}
+ol button:hover,ol button[aria-current=step]{background:rgba(26,115,232,.14)}
+.mini{width:24px;height:24px;flex:none;color:var(--navtext)}.mini svg{width:22px;height:22px}
+ol .d{margin-left:auto;opacity:.7;font-size:13px;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.fade{transition:none}}

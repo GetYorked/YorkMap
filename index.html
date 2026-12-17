@@ -5,19 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>York Campus Map – ACW prototype</title>
 <link rel="stylesheet" href="style.css">
-
 </head>
 <body>
 <svg id="map" role="img" aria-label="Zoomable campus map. Zoom in on Accolade West to see its floor plans."></svg>
 <div class="panel" id="title"><b>Accolade West</b><span id="hint">Zoom in to see floor plans</span></div>
 <div class="panel" id="zoom"><button id="zi" aria-label="Zoom in">+</button><button id="zo" aria-label="Zoom out">−</button><button id="zr" aria-label="Show whole campus" style="font-size:14px">⌂</button></div>
 <div class="panel" id="floors" role="group" aria-label="Floor"></div>
-<div class="panel" id="info">Scroll, pinch or use + to zoom. Drag to pan.</div>
+<div class="panel" id="info">Zoom in and tap a room to get directions.</div>
 
 <script>
-window.addEventListener('error',function(e){var t=e.target;if(t&&(t.src||t.href)){document.body.insertAdjacentHTML('beforeend','<p style="position:fixed;top:80px;left:12px;right:12px;background:#fff;color:#a00;padding:12px;border:1px solid #a00;font:14px sans-serif">Could not load <b>'+(t.src||t.href).split('/').pop()+'</b>. Make sure index.html, style.css, floors.js and map.js are all in the same folder.</p>')}},true);
+window.addEventListener('error',function(e){var t=e.target;if(t&&(t.src||t.href)){document.body.insertAdjacentHTML('beforeend','<p style="position:fixed;top:80px;left:12px;right:12px;background:#fff;color:#a00;padding:12px;border:1px solid #a00;font:14px sans-serif">Could not load <b>'+(t.src||t.href).split('/').pop()+'</b>. Make sure index.html, style.css, floors.js, map.js, nav.js and navui.js are all in the same folder.</p>')}},true);
 </script>
 <script src="floors.js"></script>
 <script src="map.js"></script>
+<script src="nav.js"></script>
+<script src="navui.js"></script>
 </body>
 </html>
