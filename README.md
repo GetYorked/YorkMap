@@ -1,20 +1,19 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# YorkMap
 
-# Run and deploy your AI Studio app
+Interactive wayfinder for York University's Accolade West (ACW) and Accolade East (ACE) buildings.
 
-This contains everything you need to run your app locally.
+## Run locally
 
-View your app in AI Studio: https://ai.studio/apps/c0f40cdb-922f-4545-a241-b0c0083adcc2
+**Prerequisites:** Node.js 22+ and Bun.
 
-## Run Locally
+```sh
+bun install --frozen-lockfile
+npm run dev
+```
 
-**Prerequisites:**  Node.js
+## Deploy
 
+Pushing to `main` builds the Vite app and deploys the `dist` output to GitHub Pages:
+<https://getyorked.github.io/YorkMap/>
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+In the repository's **Settings → Pages**, set the build and deployment source to **GitHub Actions**.
