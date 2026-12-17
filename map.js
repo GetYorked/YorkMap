@@ -64,24 +64,82 @@ function apply(){
 function reset(){W=svg.clientWidth;H=svg.clientHeight;k0=Math.min(W,H)/2600;k=k0;tx=W/2-CX*k;ty=H/2-CY*k;apply()}
 function zoomAt(px,py,f){const nk=clamp(k*f,k0*.5,k0*14),r=nk/k;tx=px-(px-tx)*r;ty=py-(py-ty)*r;k=nk;apply()}
 function flyTo(z){k=k0*z;tx=W/2-CX*k;ty=H/2-CY*k;apply()}
-const pts=new Map();let moved=0,pd=0,downTarget=null;
+
+function handleTap(t){
+  if(t&&t.classList&&t.classList.contains('room')&&plan.getAttribute('pointer-events')=='auto'){
+    selEl&&selEl.classList.remove('sel');
+    selEl=t;
+    t.classList.add('sel');
+    window.onRoomSelect&&onRoomSelect(t);
+  }else if(t&&bld.contains(t)&&k/k0<1.15){
+    flyTo(3.2);
+  }
+}
+
+const pts=new Map();
+let startX=0,startY=0,moved=0,pd=0,downTarget=null,captured=false,lastTapAt=0;
+
 svg.addEventListener('pointerdown',e=>{
-  svg.setPointerCapture(e.pointerId);
+  if(e.button!==0&&e.pointerType==='mouse')return;
   pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
-  if(pts.size===1)downTarget=e.target;
-  moved=0;svg.classList.add('drag');
-  if(pts.size==2){const[a,b]=[...pts.values()];pd=Math.hypot(a.x-b.x,a.y-b.y)}
+  if(pts.size===1){
+    startX=e.clientX;startY=e.clientY;
+    downTarget=e.target;
+    moved=0;captured=false;
+  }
+  if(pts.size===2){
+    const[a,b]=[...pts.values()];
+    pd=Math.hypot(a.x-b.x,a.y-b.y);
+    moved=99;
+  }
 });
-svg.addEventListener('pointermove',e=>{const p=pts.get(e.pointerId);if(!p)return;
-  if(pts.size==1){tx+=e.clientX-p.x;ty+=e.clientY-p.y;moved+=Math.abs(e.clientX-p.x)+Math.abs(e.clientY-p.y);p.x=e.clientX;p.y=e.clientY;apply()}
-  else if(pts.size==2){p.x=e.clientX;p.y=e.clientY;const[a,b]=[...pts.values()],d=Math.hypot(a.x-b.x,a.y-b.y);zoomAt((a.x+b.x)/2,(a.y+b.y)/2,d/pd);pd=d;moved=99}});
-const up=e=>{pts.delete(e.pointerId);svg.classList.remove('drag');if(pts.size===0)downTarget=null};
+
+svg.addEventListener('pointermove',e=>{
+  const p=pts.get(e.pointerId);if(!p)return;
+  if(pts.size===1){
+    const dx=e.clientX-p.x,dy=e.clientY-p.y;
+    const totalDist=Math.hypot(e.clientX-startX,e.clientY-startY);
+    if(totalDist>moved)moved=totalDist;
+    if(moved>6&&!captured){
+      try{svg.setPointerCapture(e.pointerId)}catch(_){}
+      captured=true;
+      svg.classList.add('drag');
+    }
+    if(captured){
+      tx+=dx;ty+=dy;apply();
+    }
+    p.x=e.clientX;p.y=e.clientY;
+  }else if(pts.size===2){
+    p.x=e.clientX;p.y=e.clientY;
+    const[a,b]=[...pts.values()],d=Math.hypot(a.x-b.x,a.y-b.y);
+    if(pd>0)zoomAt((a.x+b.x)/2,(a.y+b.y)/2,d/pd);
+    pd=d;moved=99;
+  }
+});
+
+const up=e=>{
+  pts.delete(e.pointerId);
+  if(pts.size===0){
+    svg.classList.remove('drag');
+    downTarget=null;
+    captured=false;
+  }
+};
+
 svg.addEventListener('pointerup',e=>{
-  if(moved<6&&pts.size==1){
+  if(moved<=12&&pts.size===1){
     const t=downTarget||document.elementFromPoint(e.clientX,e.clientY)||e.target;
-    if(t&&t.classList&&t.classList.contains('room')&&plan.getAttribute('pointer-events')=='auto'){selEl&&selEl.classList.remove('sel');selEl=t;t.classList.add('sel');window.onRoomSelect&&onRoomSelect(t)}
-    else if(t&&bld.contains(t)&&k/k0<1.15){flyTo(3.2)}}
-  up(e)});
+    lastTapAt=performance.now();
+    handleTap(t);
+  }
+  up(e);
+});
+
+svg.addEventListener('click',e=>{
+  if(performance.now()-lastTapAt<400)return;
+  if(moved<=12)handleTap(e.target);
+});
+
 svg.addEventListener('pointercancel',up);
 svg.addEventListener('wheel',e=>{e.preventDefault();zoomAt(e.clientX,e.clientY,Math.exp(-e.deltaY*(e.ctrlKey?.01:.0015)))},{passive:false});
 $('zi').onclick=()=>zoomAt(W/2,H/2,1.5);$('zo').onclick=()=>zoomAt(W/2,H/2,1/1.5);$('zr').onclick=reset;
