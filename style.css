@@ -1,5 +1,5 @@
-:root{--land:#e6ece1;--path:#f7f5ee;--bldg:#cfd3d0;--bldgline:#9aa09c;--acw:#a4262c;--ink:#1d2321;--panel:#fbfaf6;--line:#cfcdc3;--room:#fdfdfb;--wall:#55605a;--hall:#e8c4bf;--stair:#f0cf3a;--accent:#a4262c;--wc:#dfe8ee}
-@media (prefers-color-scheme:dark){:root{--land:#1c2420;--path:#2a312d;--bldg:#37403b;--bldgline:#59635d;--ink:#ecebe4;--panel:#242a27;--line:#3d4540;--room:#2f3632;--wall:#a9b2ac;--hall:#5a3a38;--wc:#2c3a44;--accent:#e0646a;--acw:#c0434a}}
+:root{--land:#e6ece1;--path:#f7f5ee;--bldg:#cfd3d0;--bldgline:#9aa09c;--acw:#a4262c;--ink:#1d2321;--panel:#fbfaf6;--line:#cfcdc3;--room:#fdfdfb;--wall:#55605a;--hall:#e8c4bf;--stair:#f0cf3a;--accent:#a4262c;--wc:#dfe8ee;--hole:#c3c9c4}
+@media (prefers-color-scheme:dark){:root{--land:#1c2420;--path:#2a312d;--bldg:#37403b;--bldgline:#59635d;--ink:#ecebe4;--panel:#242a27;--line:#3d4540;--room:#2f3632;--wall:#a9b2ac;--hall:#5a3a38;--wc:#2c3a44;--hole:#161b18;--accent:#e0646a;--acw:#c0434a}}
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
 body{font-family:"Avenir Next","Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--land);overflow:hidden;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
@@ -29,3 +29,5 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 .out{fill:var(--room);stroke:var(--acw);stroke-width:4;stroke-dasharray:14 8}
 .fhc{fill:#1d6fb8}
 .fade{transition:opacity .15s}
+.hole{fill:var(--hole);stroke:var(--wall);stroke-width:2;stroke-dasharray:10 6;pointer-events:none}
+.holex{stroke:var(--wall);stroke-width:1.5;opacity:.5;pointer-events:none}

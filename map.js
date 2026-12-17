@@ -14,7 +14,7 @@ const placeholder=(x,y,t)=>mk('text',{x,y,'font-size':60,fill:'var(--ink)',opaci
 placeholder(-750,1730,'Burton Auditorium');
 
 const bld=mk('g',{id:'bld',style:'cursor:pointer'},world);
-mk('rect',{x:160,y:340,width:130,height:1600,fill:'var(--hall)',opacity:.9},bld); // colonnade
+mk('rect',{x:155,y:312,width:125,height:1793,fill:'var(--hall)',opacity:.9},bld); // colonnade
 const foot=mk('polygon',{points:FLOORS[2].outline,fill:'var(--acw)',stroke:'var(--ink)','stroke-width':8,'stroke-linejoin':'round'},bld);
 const bname=mk('g',{},bld);
 [['Accolade',150,1000],['West',150,1160],['ACW',80,1290]].forEach(l=>{const t=mk('text',{x:760,y:l[2],'font-size':l[1],'font-weight':700,fill:'#fff','text-anchor':'middle'},bname);t.textContent=l[0]});
@@ -27,8 +27,10 @@ for(const key in FLOORS){
   const f=FLOORS[key],g=mk('g',{transform:f.t,display:'none'},plan);layers[key]=g;
   mk('polygon',{points:f.outline,class:'out'},g);
   f.hall.forEach(r=>mk('rect',{x:r[0],y:r[1],width:r[2]-r[0],height:r[3]-r[1],class:'hall'},g));
+  (f.holes||[]).forEach(r=>{mk('rect',{x:r[0],y:r[1],width:r[2]-r[0],height:r[3]-r[1],class:'hole'},g);
+    mk('path',{d:`M${r[0]},${r[1]}L${r[2]},${r[3]}M${r[2]},${r[1]}L${r[0]},${r[3]}`,class:'holex'},g)});
   f.rooms.forEach(r=>{
-    const rr=mk('rect',{x:r[1],y:r[2],width:r[3]-r[1],height:r[4]-r[2],class:'room '+(r[5]||'')},g);
+    const rr=r[6]?mk('polygon',{points:r[6],class:'room '+(r[5]||'')},g):mk('rect',{x:r[1],y:r[2],width:r[3]-r[1],height:r[4]-r[2],class:'room '+(r[5]||'')},g);
     rr.dataset.n=(r[0]||'Unlabelled room').replace('\n',' ');
     if(r[0]){const t=mk('text',{x:(r[1]+r[3])/2,y:(r[2]+r[4])/2,'font-size':f.fs,class:'lbl'},g);
       r[0].split('\n').forEach((s,i)=>{const ts=mk('tspan',{x:(r[1]+r[3])/2,dy:i?f.fs*1.1:0},t);ts.textContent=s})}
