@@ -36,13 +36,13 @@ searchForm.onsubmit=e=>{
   const roomWidth=Math.abs(p2[0]-p1[0]),roomHeight=Math.abs(p2[1]-p1[1]);
   const zoom=Math.max(2.2,Math.min(8,(W*.7)/(Math.max(1,roomWidth)*k0),(H*.55)/(Math.max(1,roomHeight)*k0)));
   const center=NAV.toWorld(match.f,(r[1]+r[3])/2,(r[2]+r[4])/2);
-  camTo(center[0],center[1],zoom);
+  camTo(center[0],center[1],zoom,H*.55);
   searchStatus.textContent=dest.title+' · '+FLOORS[match.f].name;
 };
 
 function showInfo(){
   nav.hidden=true;info.hidden=false;
-  if(!sel){info.textContent='Zoom in and tap a room to get directions.';return}
+  if(!sel){info.textContent='Tap Accolade West to view its floor plans.';return}
   const d=NAV.dest(sel);
   info.innerHTML=`<div class="selrow"><div><b>${d.title}</b><span>${FLOORS[d.f].name}</span></div><button class="btn pri" data-go>Directions</button></div>`;
 }
@@ -50,8 +50,8 @@ info.onclick=e=>{if(e.target.closest('[data-go]'))start(sel)};
 window.onRoomSelect=t=>{const id=t.dataset.id;if(!id||!NAV.dest(id))return;sel=id;route?start(id):showInfo()};
 window.onFloorChange=()=>{if(!route){sel=null;showInfo()}};
 
-function camTo(wx,wy,z){
-  const k1=k0*z,tx1=W/2-wx*k1,ty1=H*.36-wy*k1,s={k,tx,ty},t0=performance.now(),id=++anim;
+function camTo(wx,wy,z,viewY){
+  const k1=k0*z,tx1=W/2-wx*k1,ty1=(viewY===undefined?H*.36:viewY)-wy*k1,s={k,tx,ty},t0=performance.now(),id=++anim;
   if(matchMedia('(prefers-reduced-motion:reduce)').matches){k=k1;tx=tx1;ty=ty1;apply();return}
   (function f(t){if(id!=anim)return;const u=Math.min(1,(t-t0)/450),e=1-Math.pow(1-u,3);
     k=s.k*Math.pow(k1/s.k,e);tx=s.tx+(tx1-s.tx)*e;ty=s.ty+(ty1-s.ty)*e;apply();if(u<1)requestAnimationFrame(f)})(t0);

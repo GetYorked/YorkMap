@@ -42,7 +42,10 @@ const NAV=(()=>{
 
   // ---- Floor-local -> world coordinates (parses each floor's transform in floors.js) ----
   const T={};for(const f in FLOORS){const n=(FLOORS[f].t.match(/-?[\d.]+/g)||[]).map(Number);T[f]=n.length?{a:n[0],b:n[1],s:n[2],c:n[3],d:n[4]}:{a:0,b:0,s:1,c:0,d:0}}
-  const toWorld=(f,x,y)=>[T[f].a+T[f].s*(x+T[f].c),T[f].b+T[f].s*(y+T[f].d)];
+  const toWorld=(f,x,y)=>{
+    const p=[T[f].a+T[f].s*(x+T[f].c),T[f].b+T[f].s*(y+T[f].d)];
+    return window.floorToMap?window.floorToMap(p[0],p[1]):p;
+  };
 
   // ---- Destinations: every room and stairwell gets a door node linked to the nearest corridor node ----
   const DOORS={G:{'109':[1075,1240]},'2':{'207–208':[745,1560]}};   // manual door positions for curved rooms
