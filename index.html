@@ -3,13 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>York Campus Map – ACW prototype</title>
-<meta version = 0.4>
+<title>York Campus Map</title>
+<meta version = 0.5>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <svg id="map" role="img" aria-label="Zoomable campus map. Zoom in on Accolade West to see its floor plans."></svg>
 <div class="panel" id="title"><b>Accolade West</b><span id="hint">Zoom in to see floor plans</span></div>
+<div class="panel" id="search">
+  <form id="room-search" role="search">
+    <label class="sr-only" for="room-query">Search rooms</label>
+    <input id="room-query" type="search" placeholder="Search rooms (e.g. ACW 109)" autocomplete="off">
+    <button class="btn pri" type="submit">Search</button>
+  </form>
+  <div id="search-status" role="status" aria-live="polite"></div>
+</div>
 <div class="panel" id="zoom"><button id="zi" aria-label="Zoom in">+</button><button id="zo" aria-label="Zoom out">−</button><button id="zr" aria-label="Show whole campus" style="font-size:14px">⌂</button></div>
 <div class="panel" id="floors" role="group" aria-label="Floor"></div>
 <div class="panel" id="info">Zoom in and tap a room to get directions.</div>

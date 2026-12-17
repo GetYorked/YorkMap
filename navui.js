@@ -8,6 +8,37 @@ const fm=m=>m<1?'':m<20?Math.max(1,Math.round(m))+' m':Math.round(m/5)*5+' m';
 const info=$('info'),nav=document.createElement('div');
 nav.className='panel';nav.id='nav';nav.hidden=true;document.body.appendChild(nav);
 let sel=null,route=null,idx=0,mode='stairs',marks=[],anim=0;
+const searchForm=$('room-search'),searchInput=$('room-query'),searchStatus=$('search-status');
+
+function searchKey(value){
+  return String(value).toLowerCase().replace(/[^a-z0-9]/g,'')
+    .replace(/^(?:accoladewest|acw|accolade|west|room)/,'');
+}
+
+searchForm.onsubmit=e=>{
+  e.preventDefault();
+  const query=searchKey(searchInput.value);
+  if(!query){searchStatus.textContent='Enter a room number to search.';return}
+  let match=null;
+  for(const f in FLOORS){
+    const index=FLOORS[f].rooms.findIndex(r=>r[0]&&searchKey(r[0])===query);
+    if(index>=0){match={f,index,row:FLOORS[f].rooms[index]};break}
+  }
+  if(!match){searchStatus.textContent='No matching room found. Try a room number such as 109.';return}
+  const id=match.f+':r'+match.index,dest=NAV.dest(id);
+  const room=[...layers[match.f].querySelectorAll('.room')].find(el=>el.dataset.id===id);
+  if(!dest||!room){searchStatus.textContent='That room is not available on the map.';return}
+  if(route)stop();
+  setFloor(match.f);
+  sel=id;
+  window.selectMapRoom(room);
+  const r=match.row,p1=NAV.toWorld(match.f,r[1],r[2]),p2=NAV.toWorld(match.f,r[3],r[4]);
+  const roomWidth=Math.abs(p2[0]-p1[0]),roomHeight=Math.abs(p2[1]-p1[1]);
+  const zoom=Math.max(2.2,Math.min(8,(W*.7)/(Math.max(1,roomWidth)*k0),(H*.55)/(Math.max(1,roomHeight)*k0)));
+  const center=NAV.toWorld(match.f,(r[1]+r[3])/2,(r[2]+r[4])/2);
+  camTo(center[0],center[1],zoom);
+  searchStatus.textContent=dest.title+' · '+FLOORS[match.f].name;
+};
 
 function showInfo(){
   nav.hidden=true;info.hidden=false;

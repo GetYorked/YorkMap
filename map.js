@@ -67,14 +67,18 @@ function flyTo(z){k=k0*z;tx=W/2-CX*k;ty=H/2-CY*k;apply()}
 
 function handleTap(t){
   if(t&&t.classList&&t.classList.contains('room')&&plan.getAttribute('pointer-events')=='auto'){
-    selEl&&selEl.classList.remove('sel');
-    selEl=t;
-    t.classList.add('sel');
-    window.onRoomSelect&&onRoomSelect(t);
+    window.selectMapRoom(t);
   }else if(t&&bld.contains(t)&&k/k0<1.15){
     flyTo(3.2);
   }
 }
+
+window.selectMapRoom=function(t){
+  selEl&&selEl.classList.remove('sel');
+  selEl=t;
+  t.classList.add('sel');
+  window.onRoomSelect&&onRoomSelect(t);
+};
 
 const pts=new Map();
 let startX=0,startY=0,moved=0,pd=0,downTarget=null,captured=false,lastTapAt=0;
